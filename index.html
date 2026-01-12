@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chanthanom Sisattanak | Interactive Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --primary: #0d6efd;
+            --overlay-color: rgba(0, 0, 0, 0.7);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            padding-top: 56px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1517134191118-9d595e4c8c2b?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--overlay-color);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        /* --- TYPEWRITER EFFECT --- */
+        .typewriter-text {
+            color: var(--primary);
+            font-weight: bold;
+            border-right: 3px solid white;
+            padding-right: 5px;
+            animation: blink 0.7s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* --- SNOW EFFECT --- */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+
+        /* --- SKILLS CARDS --- */
+        .skill-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom: 5px solid var(--primary);
+        }
+
+        /* --- ACCORDION STYLING --- */
+        .accordion-button:not(.collapsed) {
+            background-color: #e7f1ff;
+            color: var(--primary);
+            box-shadow: inset 0 -1px 0 rgba(0,0,0,.125);
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(0,0,0,.125);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" tabindex="0">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-terminal me-2"></i>Chanthanom.S</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience & Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div id="snow-container"></div>
+
+        <div class="container hero-content">
+            <h1 class="display-3 fw-bold mb-3">Chanthanom Sisattanak</h1>
+            <h2 class="h2 mb-4">I am a <span class="typewriter-text" id="typewriter"></span></h2>
+            <p class="lead mb-5 mx-auto" style="max-width: 600px; color: #ddd;">
+                Transforming complex data into user-friendly web interfaces. 
+                Specializing in Frontend Development and GIS Data Management.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#contact" class="btn btn-primary btn-lg px-4 rounded-pill">Contact Me</a>
+                <a href="#experience" class="btn btn-outline-light btn-lg px-4 rounded-pill">View Details</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">My Tech Stack</h2>
+                <div class="mx-auto bg-primary" style="width: 60px; height: 3px;"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card skill-card h-100 border-0 shadow-sm p-3">
+                        <div class="card-body text-center">
+                            <i class="fab fa-html5 fa-3x text-danger mb-3"></i>
+                            <h5>Frontend</h5>
+                            <p class="text-muted small">HTML5, CSS3, Bootstrap 5</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card skill-card h-100 border-0 shadow-sm p-3">
+                        <div class="card-body text-center">
+                            <i class="fas fa-database fa-3x text-primary mb-3"></i>
+                            <h5>Database</h5>
+                            <p class="text-muted small">PostgreSQL, SQL, IMSMA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card skill-card h-100 border-0 shadow-sm p-3">
+                        <div class="card-body text-center">
+                            <i class="fab fa-js fa-3x text-warning mb-3"></i>
+                            <h5>JavaScript</h5>
+                            <p class="text-muted small">Interactive UI & Logic</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card skill-card h-100 border-0 shadow-sm p-3">
+                        <div class="card-body text-center">
+                            <i class="fas fa-satellite-dish fa-3x text-success mb-3"></i>
+                            <h5>GIS & Mapping</h5>
+                            <p class="text-muted small">ArcGIS Pro, QGIS, Survey123</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Experience & Education</h2>
+                <p class="text-muted">Click on any item below to see more details.</p>
+                <div class="mx-auto bg-primary" style="width: 60px; height: 3px;"></div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="accordion shadow" id="resumeAccordion">
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <div class="d-flex flex-column flex-md-row justify-content-between w-100 align-items-md-center me-3">
+                                        <div class="fw-bold fs-5"><i class="fas fa-briefcase me-2 text-primary"></i> Information Management Officer</div>
+                                        <div class="text-muted small">MAG Lao PDR | 06/2025 - Present</div>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#resumeAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Collect high-accuracy geospatial data in UXO-contaminated areas using GNSS RTK devices.</li>
+                                        <li>Process and review spatial data using ArcGIS Pro, QGIS, and Survey123.</li>
+                                        <li>Support IMSMA database inputs and ensure data integrity for reporting.</li>
+                                        <li>Collaborate with field teams to provide data analysis and map production.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <div class="d-flex flex-column flex-md-row justify-content-between w-100 align-items-md-center me-3">
+                                        <div class="fw-bold fs-5"><i class="fas fa-tools me-2 text-secondary"></i> Technical Assistant</div>
+                                        <div class="text-muted small">Lao Scitec Co., Ltd. | 07/2024 - 03/2025</div>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#resumeAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Assisted in installing, configuring, and troubleshooting IT hardware and software.</li>
+                                        <li>Provided technical support to employees, ensuring smooth system operations.</li>
+                                        <li>Maintained and upgraded computer systems, networks, and peripherals.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <div class="d-flex flex-column flex-md-row justify-content-between w-100 align-items-md-center me-3">
+                                        <div class="fw-bold fs-5"><i class="fas fa-graduation-cap me-2 text-success"></i> Bachelor's Degree in IT</div>
+                                        <div class="text-muted small">Vinh University | 2019 - 2024</div>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#resumeAccordion">
+                                <div class="accordion-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p><strong>Major:</strong> Information Technology</p>
+                                            <p><strong>Overall GPA:</strong> 2.41 (4 sys) | 6.58 (10 sys)</p>
+                                            <p class="mb-1"><strong>Graduation Project:</strong></p>
+                                            <div class="progress mb-3" style="height: 20px;">
+                                                <div class="progress-bar bg-success" role="progressbar" style="width: 78%;" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">Grade B (7.8)</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6 class="text-primary fw-bold"><i class="fas fa-star me-2"></i>Top Technical Coursework</h6>
+                                            <ul class="list-unstyled small">
+                                                <li class="mb-2 d-flex justify-content-between border-bottom pb-1">
+                                                    <span>Web App Dev (PHP & MySQL)</span>
+                                                    <span class="badge bg-success">A (8.5)</span>
+                                                </li>
+                                                <li class="mb-2 d-flex justify-content-between border-bottom pb-1">
+                                                    <span>Specialized Basic Project</span>
+                                                    <span class="badge bg-success">A (8.5)</span>
+                                                </li>
+                                                <li class="mb-2 d-flex justify-content-between border-bottom pb-1">
+                                                    <span>Human-Computer Interaction</span>
+                                                    <span class="badge bg-primary">B (7.7)</span>
+                                                </li>
+                                                <li class="mb-2 d-flex justify-content-between border-bottom pb-1">
+                                                    <span>Object-Oriented Programming</span>
+                                                    <span class="badge bg-primary">B (7.4)</span>
+                                                </li>
+                                                <li class="mb-2 d-flex justify-content-between border-bottom pb-1">
+                                                    <span>Computer Networking</span>
+                                                    <span class="badge bg-primary">B (7.2)</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 p-3 bg-light rounded border-start border-4 border-success">
+                                        <p class="mb-0 small fst-italic">
+                                            <i class="fas fa-info-circle me-1"></i>
+                                            <strong>Relevance to Role:</strong> My coursework in <strong>PHP & MySQL (Grade A)</strong> provides a strong foundation for the Laravel/PostgreSQL stack used at HALO Trust. The <strong>Human-Computer Interaction</strong> course ensures I build user-friendly interfaces.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    <div class="d-flex flex-column flex-md-row justify-content-between w-100 align-items-md-center me-3">
+                                        <div class="fw-bold fs-5"><i class="fas fa-users me-2 text-info"></i> Activities</div>
+                                        <div class="text-muted small">Joint Computer Rescue Team Club</div>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#resumeAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Role:</strong> Technical Member (2021-2022)</p>
+                                    <ul>
+                                        <li>Supported technical troubleshooting for university IT systems.</li>
+                                        <li>Participated in collaborative workshops and learning events.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 bg-dark text-white">
+        <div class="container text-center">
+            <h2 class="mb-4">Ready to collaborate?</h2>
+            <p class="mb-4">I am currently available for the Frontend Developer role at HALO Trust.</p>
+            <a href="mailto:Normmaster72@gmail.com" class="btn btn-primary btn-lg"><i class="fas fa-envelope me-2"></i>Normmaster72@gmail.com</a>
+            <p class="mt-3 text-muted">Tel: 020 91 927 452 | Location: Boualapha, Laos</p>
+            <div class="mt-4">
+                <a href="https://fb.com/normmaster.3" class="text-white fs-3 me-3"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-white fs-3"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // --- SNOW EFFECT ---
+        function createSnow() {
+            const container = document.getElementById('home'); 
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            const size = Math.random() * 5 + 2 + 'px'; 
+            snowflake.style.width = size;
+            snowflake.style.height = size;
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.opacity = Math.random();
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's'; 
+
+            container.appendChild(snowflake);
+
+            setTimeout(() => { snowflake.remove(); }, 5000);
+        }
+        setInterval(createSnow, 100);
+
+        // --- TYPEWRITER EFFECT ---
+        const textElement = document.getElementById('typewriter');
+        const roles = ["Frontend Developer", "Database Administrator", "GIS Specialist", "IT Support"];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 100;
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 50; 
+            } else {
+                textElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 150; 
+            }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                isDeleting = true;
+                typeSpeed = 2000; 
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        document.addEventListener('DOMContentLoaded', type);
+    </script>
+</body>
+</html>
